@@ -1,0 +1,69 @@
+{
+  "best_model": "RidgeCV",
+  "feature_columns": [
+    "temp_c",
+    "is_raining",
+    "is_weekend",
+    "promo_active"
+  ],
+  "target_column": "cups_sold",
+  "dataset_rows": 1000,
+  "train_rows": 800,
+  "test_rows": 200,
+  "cv_metrics": {
+    "r2": 0.9509,
+    "mae": 7.886,
+    "rmse": 9.9391
+  },
+  "test_metrics": {
+    "r2": 0.9545,
+    "mae": 7.9803,
+    "rmse": 10.0785
+  },
+  "residual_std": 10.0454,
+  "linear_coefficients": {
+    "temp_c": 4.494952285225108,
+    "is_raining": -25.333313823242086,
+    "is_weekend": 31.95460507103413,
+    "promo_active": 19.77875874486023
+  },
+  "linear_intercept": 14.206132357546977,
+  "model_comparison": [
+    {
+      "model": "RidgeCV",
+      "cv_r2": 0.9509,
+      "cv_mae": 7.886,
+      "cv_rmse": 9.9391,
+      "test_r2": 0.9545,
+      "test_mae": 7.9803,
+      "test_rmse": 10.0785
+    },
+    {
+      "model": "LinearRegression",
+      "cv_r2": 0.9509,
+      "cv_mae": 7.8864,
+      "cv_rmse": 9.9392,
+      "test_r2": 0.9545,
+      "test_mae": 7.9794,
+      "test_rmse": 10.0777
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "cv_r2": 0.944,
+      "cv_mae": 8.4061,
+      "cv_rmse": 10.6241,
+      "test_r2": 0.9491,
+      "test_mae": 8.5275,
+      "test_rmse": 10.669
+    },
+    {
+      "model": "RandomForestRegressor",
+      "cv_r2": 0.9307,
+      "cv_mae": 9.2958,
+      "cv_rmse": 11.8014,
+      "test_r2": 0.9383,
+      "test_mae": 9.1474,
+      "test_rmse": 11.737
+    }
+  ]
+}

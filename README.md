@@ -1,46 +1,44 @@
-# Coffee Shop Sales Prediction
+# Coffee Shop Sales Predictor
 
-Classic machine learning starter repository for predicting coffee shop sales using Python, `pandas`, and `scikit-learn`.
+A complete, production-structured supervised machine learning application that predicts daily iced coffee sales from weather and calendar features. Includes both a pure-NumPy Gradient Descent implementation from scratch and a cross-validated `scikit-learn` model selection pipeline, served via an interactive Streamlit web app.
 
 ## Project Structure
 
 ```text
 coffee-shop-sales-prediction/
 ├── data/
-│   ├── raw/              # Original immutable datasets
-│   └── processed/        # Cleaned and feature-engineered datasets
-├── models/               # Serialized model artifacts
-├── notebooks/            # Exploratory data analysis notebooks
+│   └── coffee_sales.csv          # Synthetic daily sales dataset
+├── models/
+│   ├── coffee_model.joblib       # Best serialized scikit-learn pipeline
+│   └── model_metadata.json       # Cross-validation, test metrics, and GD logs
 ├── src/
-│   └── coffee_sales/
-│       ├── __init__.py
-│       ├── data.py       # Data loading and cleaning
-│       ├── features.py   # Feature engineering
-│       ├── train.py      # Model training entry point
-│       └── evaluate.py   # Regression evaluation metrics
-├── tests/
-│   └── test_pipeline.py
+│   ├── generate_data.py          # Reproducible synthetic dataset generator
+│   ├── train_from_scratch.py     # Pure NumPy Gradient Descent (raw & standardized)
+│   └── train_sklearn.py          # Multi-model CV training & model selection pipeline
+├── tests/                        # Automated pytest suite
+├── app.py                        # Live Streamlit web application
 ├── pyproject.toml
 └── requirements.txt
 ```
 
-## Getting Started
+## Quick Start
 
-```bash
+```powershell
+# 1. Create and activate virtual environment
 python -m venv .venv
-# Windows PowerShell
 .venv\Scripts\Activate.ps1
-# macOS / Linux
-source .venv/bin/activate
 
-pip install -e ".[dev]"
-pytest
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Generate data & train models
+python src/generate_data.py
+python src/train_from_scratch.py
+python src/train_sklearn.py
+
+# 4. Run unit tests
+pytest -v
+
+# 5. Launch the live Streamlit app
+streamlit run app.py
 ```
-
-## Planned Workflow
-
-1. Place raw sales CSV data in `data/raw/`.
-2. Implement cleaning logic in `src/coffee_sales/data.py`.
-3. Add time, weather, and product features in `src/coffee_sales/features.py`.
-4. Train baseline classic ML regressors (e.g., Linear Regression, Random Forest, Gradient Boosting) in `src/coffee_sales/train.py`.
-5. Track MAE, RMSE, and R² in `src/coffee_sales/evaluate.py`.
